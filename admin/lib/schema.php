@@ -32,6 +32,13 @@ function ab_schema(): array
             ],
         ],
         [
+            'id' => 'contact', 'title' => 'Contactgegevens', 'kind' => 'fields',
+            'intro' => 'Het telefoonnummer staat op meerdere plekken op de website (knoppen, menu, contactkaart, footer en WhatsApp). Wijzigt u het hier, dan past alles zich aan. Het e-mailadres en de openingstijden kunt u niet zelf wijzigen; vraag dat uw webbouwer.',
+            'fields' => [
+                ab_field('telefoon', 'Telefoonnummer', 'phone', 30, 'Bijvoorbeeld +31 6 12 34 56 78 of 06 12 34 56 78. Dit nummer gebruiken ook de belknoppen en de WhatsApp-knop.'),
+            ],
+        ],
+        [
             'id' => 'cijfers', 'title' => 'Cijfers', 'kind' => 'fields',
             'intro' => 'Deze cijfers staan op de hoofdpagina en bij Over ons. Vul alleen cijfers in die kloppen.',
             'fields' => [
@@ -105,6 +112,23 @@ function ab_schema(): array
     ]];
 }
 
+function ab_phone_e164(string $value): ?string
+{
+    $value = str_replace('(0)', '', $value);
+    $digits = (string) preg_replace('/\D/', '', $value);
+    $trimmed = ltrim($value);
+    if (strpos($trimmed, '+') === 0) {
+        $e164 = '+' . $digits;
+    } elseif (strpos($digits, '00') === 0) {
+        $e164 = '+' . substr($digits, 2);
+    } elseif (strpos($digits, '0') === 0) {
+        $e164 = '+31' . substr($digits, 1);
+    } else {
+        return null;
+    }
+    return preg_match('/^\+[1-9][0-9]{7,14}$/D', $e164) ? $e164 : null;
+}
+
 function ab_image_ok(string $path): bool
 {
     if (preg_match('#^uploads/[a-f0-9]{16}\.(webp|jpg)$#D', $path)) {
@@ -129,6 +153,12 @@ function ab_validate_value(array $field, $value, string $where, array &$errors)
             }
             if (is_string($value) && str_length(trim($value)) > (int) $field['max']) {
                 $errors[] = $where . ': “' . $label . '” is te lang (maximaal ' . $field['max'] . ' tekens).';
+            }
+            return $v;
+        case 'phone':
+            $v = clean_text($value, (int) $field['max']);
+            if (ab_phone_e164($v) === null) {
+                $errors[] = $where . ': “' . $label . '” is geen geldig telefoonnummer (bijvoorbeeld +31 6 12 34 56 78 of 06 12 34 56 78).';
             }
             return $v;
         case 'bool':
@@ -182,6 +212,9 @@ function ab_validate_content($input): array
         if ($section['kind'] === 'fields') {
             foreach ($section['fields'] as $f) {
                 $out[$id][$f['key']] = ab_validate_value($f, $data[$f['key']] ?? '', $title, $errors);
+            }
+            if ($id === 'contact') {
+                $out[$id]['tel'] = ab_phone_e164((string) ($out[$id]['telefoon'] ?? '')) ?? '';
             }
         } elseif ($section['kind'] === 'images') {
             foreach ($section['fields'] as $f) {

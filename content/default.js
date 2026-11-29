@@ -12,6 +12,10 @@ window.__defaults = {
     "contact_intro": "Vertel ons wat u wilt realiseren. Het adviesgesprek is gratis en vrijblijvend.",
     "footer_omschrijving": "Complete renovaties en verbouwingen voor particuliere en zakelijke opdrachtgevers. Van eerste ontwerp tot oplevering."
   },
+  "contact": {
+    "telefoon": "+31 6 48 72 67 70",
+    "tel": "+31648726770"
+  },
   "cijfers": {
     "jaren": "15+",
     "projecten": "300+",

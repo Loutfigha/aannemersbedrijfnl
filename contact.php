@@ -125,7 +125,7 @@ $headers[1] = 'Reply-To: =?UTF-8?B?' . base64_encode($naam) . '?= <' . $email . 
 $sent = mail(MAIL_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
 if (!$sent) {
     error_log('contact.php: mail() mislukt');
-    respond(500, false, 'Verzenden is mislukt. Probeer het later opnieuw of bel ons op +31 6 48 72 67 70.');
+    respond(500, false, 'Verzenden is mislukt. Probeer het later opnieuw of neem telefonisch contact met ons op.');
 }
 
 $hits[] = $now;

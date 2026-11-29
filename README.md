@@ -83,7 +83,9 @@ Het commando vervangt alleen URL's die met `https://` beginnen; het e-mailadres 
 
 ## Beheeromgeving (/admin/)
 
-De klant logt in op `https://aannemersbedrijf-nl.nl/admin/` en past teksten, cijfers, diensten, voordelen, werkwijze, veelgestelde vragen, projecten en foto's aan. De wijzigingen staan direct op de site. Telefoonnummer, e-mailadres, koppen, SEO-gegevens en het ontwerp blijven in de code.
+De klant logt in op `https://aannemersbedrijf-nl.nl/admin/` en past teksten, cijfers, diensten, voordelen, werkwijze, veelgestelde vragen, projecten en foto's aan. De wijzigingen staan direct op de site. Het telefoonnummer is aanpasbaar onder **Contactgegevens** (belknoppen, menu, contactkaart, footer, WhatsApp, 404-pagina en de structured data op de pagina volgen automatisch). E-mailadres, openingstijden, koppen, SEO-gegevens en het ontwerp blijven in de code.
+
+**Let op bij een nieuw telefoonnummer:** drie plekken zijn statisch en volgen het beheer niet: het tekstblok voor bezoekers zonder JavaScript en de ruwe structured data in `index.html` (zoekmachines die JavaScript uitvoeren lezen wel het nieuwe nummer), en `llms.txt`. Pas die handmatig mee aan.
 
 **Hoe het werkt**
 - `content/default.js` bevat de standaardinhoud. `index.html` laadt die en daarna `content/live.php`, dat de opgeslagen aanpassingen van de klant levert. Zo zijn aanpassingen van de klant en code-updates via Git los van elkaar: een Git-deploy overschrijft de inhoud van de klant niet.

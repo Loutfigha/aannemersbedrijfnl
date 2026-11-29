@@ -56,5 +56,16 @@ footer a{color:rgba(240,234,223,.72)}
   <a href="mailto:info@aannemersbedrijf-nl.nl">info@aannemersbedrijf-nl.nl</a>
   <span>© 2026 Aannemersbedrijf NL</span>
 </footer>
+<script src="/content/default.js"></script>
+<script src="/content/live.php"></script>
+<script>
+(function () {
+  try {
+    var c = Object.assign({}, (window.__defaults || {}).contact || {}, (window.__live || {}).contact || {});
+    var a = document.querySelector('footer a[href^="tel:"]');
+    if (a && c.tel && c.telefoon) { a.href = 'tel:' + c.tel; a.textContent = c.telefoon; }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

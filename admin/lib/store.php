@@ -207,7 +207,7 @@ function content_merge(array $defaults, ?array $saved): array
     foreach ($defaults as $key => $value) {
         if (!array_key_exists($key, $saved)) {
             $out[$key] = $value;
-        } elseif ($key === 'teksten' || $key === 'cijfers' || $key === 'fotos') {
+        } elseif ($key === 'teksten' || $key === 'cijfers' || $key === 'fotos' || $key === 'contact') {
             $out[$key] = array_merge($value, is_array($saved[$key]) ? $saved[$key] : []);
         } else {
             $out[$key] = $saved[$key];
